@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartClean - Smart Waste Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .btn-hover:hover {
+      transform: scale(1.03);
+    }
+    
+    .page {
+      display: none;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    .icon-container {
+      background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+    }
+    
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+    
+    .toast.show {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .status-active {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+    
+    .status-completed {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+    
+    .status-pending {
+      background: #fef3c7;
+      color: #d97706;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto bg-gray-50"><!-- Toast Notification -->
+   <div id="toast" class="toast">
+    <div id="toast-icon"></div>
+    <div id="toast-message" class="text-gray-800 font-medium"></div>
+   </div><!-- Landing Page -->
+   <div id="landing-page" class="page active"><!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white shadow-md">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+       <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl icon-container flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M9 3v1H4v2h1v13a2 2 0 002 2h10a2 2 0 002-2V6h1V4h-5V3H9zm0 5h2v9H9V8zm4 0h2v9h-2V8z" />
+         </svg>
+        </div><span id="brand-title" class="text-xl font-bold text-gray-800">Smart<span class="text-green-500">Clean</span></span>
+       </div>
+       <div class="flex items-center gap-4"><button onclick="navigateTo('login-select')" class="text-sm font-medium text-gray-600 hover:text-green-600 transition-colors">Login</button> <button onclick="navigateTo('register-select')" class="btn-hover text-sm font-medium bg-green-500 text-white px-5 py-2.5 rounded-xl hover:bg-green-600"> Register </button>
+       </div>
+      </div>
+     </div>
+    </nav><!-- Hero Section -->
+    <section class="gradient-bg pt-28 pb-20">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+       <div>
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6"><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> <span class="text-green-300 text-sm font-medium">Live Waste Tracking</span>
+        </div>
+        <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">Smart Waste Collection Made Simple</h1>
+        <p id="hero-subtitle" class="text-lg text-gray-300 mb-8 leading-relaxed">Real-time notifications when garbage trucks arrive. Never miss a pickup. Keep your community clean.</p>
+        <div class="flex flex-wrap gap-4"><button onclick="navigateTo('register-select')" class="btn-hover bg-green-500 text-white font-semibold px-8 py-4 rounded-xl hover:bg-green-600"> Get Started Today </button> <button onclick="navigateTo('login-select')" class="bg-white/10 backdrop-blur-sm text-white font-medium px-8 py-4 rounded-xl hover:bg-white/20 transition-colors"> Login </button>
+        </div>
+        <div class="flex gap-8 mt-12">
+         <div>
+          <div class="text-3xl font-bold text-white">
+           50+
+          </div>
+          <div class="text-gray-400 text-sm">
+           Cities Connected
+          </div>
+         </div>
+         <div>
+          <div class="text-3xl font-bold text-white">
+           1M+
+          </div>
+          <div class="text-gray-400 text-sm">
+           Active Users
+          </div>
+         </div>
+         <div>
+          <div class="text-3xl font-bold text-white">
+           98%
+          </div>
+          <div class="text-gray-400 text-sm">
+           Satisfaction
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="hidden lg:block">
+        <div class="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+         <div class="text-white text-center mb-6">
+          <div class="text-6xl mb-4">
+           🚛
+          </div>
+          <h3 class="text-2xl font-bold mb-2">Real-Time Alerts</h3>
+          <p class="text-gray-300">Get notified 10 minutes before garbage truck arrives</p>
+         </div>
+         <div class="grid grid-cols-3 gap-4 mt-8">
+          <div class="text-center">
+           <div class="w-16 h-16 bg-green-500/20 rounded-2xl flex items-center justify-center mx-auto mb-2"><span class="text-3xl">👷</span>
+           </div>
+           <div class="text-white text-sm">
+            Workers
+           </div>
+          </div>
+          <div class="text-center">
+           <div class="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-2"><span class="text-3xl">🏠</span>
+           </div>
+           <div class="text-white text-sm">
+            Residents
+           </div>
+          </div>
+          <div class="text-center">
+           <div class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-2"><span class="text-3xl">👨‍💼</span>
+           </div>
+           <div class="text-white text-sm">
+            Admin
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Features -->
+    <section class="py-20 bg-white">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <h2 class="text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
+       <p class="text-xl text-gray-500">Three simple steps to cleaner communities</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+       <div class="card-hover bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+        <div class="w-16 h-16 rounded-2xl icon-container flex items-center justify-center mb-6">
+         <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+         </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">Worker Selects Route</h3>
+        <p class="text-gray-600">Municipal workers select their collection route and start their journey through the locality.</p>
+       </div>
+       <div class="card-hover bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+        <div class="w-16 h-16 rounded-2xl icon-container flex items-center justify-center mb-6">
+         <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+         </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">Send Notification</h3>
+        <p class="text-gray-600">Workers tap "Arriving Soon" to alert residents 10 minutes before reaching their area.</p>
+       </div>
+       <div class="card-hover bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+        <div class="w-16 h-16 rounded-2xl icon-container flex items-center justify-center mb-6">
+         <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+         </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">Residents Notified</h3>
+        <p class="text-gray-600">Residents receive instant alerts and can prepare their waste for collection.</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Login Selection Page -->
+   <div id="login-select" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center p-4">
+     <div class="max-w-4xl w-full">
+      <div class="text-center mb-12"><button onclick="navigateTo('landing-page')" class="text-white/70 hover:text-white mb-6 inline-flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg> Back to Home </button>
+       <h2 class="text-4xl font-bold text-white mb-4">Select Login Type</h2>
+       <p class="text-gray-300">Choose your role to continue</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6"><button onclick="navigateTo('worker-login')" class="card-hover bg-white rounded-3xl p-8 text-center group">
+        <div class="w-20 h-20 rounded-2xl icon-container flex items-center justify-center mx-auto mb-6"><span class="text-4xl">👷</span>
+        </div><h3 class="text-2xl font-bold text-gray-800 mb-2">Municipal Worker</h3><p class="text-gray-600 mb-4">Send collection notifications</p>
+        <div class="text-green-600 font-medium">
+         Login →
+        </div></button> <button onclick="navigateTo('resident-login')" class="card-hover bg-white rounded-3xl p-8 text-center group">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mx-auto mb-6"><span class="text-4xl">🏠</span>
+        </div><h3 class="text-2xl font-bold text-gray-800 mb-2">Resident</h3><p class="text-gray-600 mb-4">Receive alerts &amp; complaints</p>
+        <div class="text-blue-600 font-medium">
+         Login →
+        </div></button> <button onclick="navigateTo('admin-login')" class="card-hover bg-white rounded-3xl p-8 text-center group">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-6"><span class="text-4xl">👨‍💼</span>
+        </div><h3 class="text-2xl font-bold text-gray-800 mb-2">Admin</h3><p class="text-gray-600 mb-4">Manage routes &amp; workers</p>
+        <div class="text-purple-600 font-medium">
+         Login →
+        </div></button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Register Selection Page -->
+   <div id="register-select" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center p-4">
+     <div class="max-w-4xl w-full">
+      <div class="text-center mb-12"><button onclick="navigateTo('landing-page')" class="text-white/70 hover:text-white mb-6 inline-flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg> Back to Home </button>
+       <h2 class="text-4xl font-bold text-white mb-4">Create Account</h2>
+       <p class="text-gray-300">Choose your role to register</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6"><button onclick="navigateTo('worker-register')" class="card-hover bg-white rounded-3xl p-8 text-center group">
+        <div class="w-20 h-20 rounded-2xl icon-container flex items-center justify-center mx-auto mb-6"><span class="text-4xl">👷</span>
+        </div><h3 class="text-2xl font-bold text-gray-800 mb-2">Municipal Worker</h3><p class="text-gray-600 mb-4">Register to send notifications</p>
+        <div class="text-green-600 font-medium">
+         Register →
+        </div></button> <button onclick="navigateTo('resident-register')" class="card-hover bg-white rounded-3xl p-8 text-center group">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mx-auto mb-6"><span class="text-4xl">🏠</span>
+        </div><h3 class="text-2xl font-bold text-gray-800 mb-2">Resident</h3><p class="text-gray-600 mb-4">Register to receive alerts</p>
+        <div class="text-blue-600 font-medium">
+         Register →
+        </div></button> <button onclick="navigateTo('admin-register')" class="card-hover bg-white rounded-3xl p-8 text-center group">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-6"><span class="text-4xl">👨‍💼</span>
+        </div><h3 class="text-2xl font-bold text-gray-800 mb-2">Admin</h3><p class="text-gray-600 mb-4">Register to manage system</p>
+        <div class="text-purple-600 font-medium">
+         Register →
+        </div></button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Worker Login -->
+   <div id="worker-login" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center p-4">
+     <div class="max-w-md w-full"><button onclick="navigateTo('login-select')" class="text-white/70 hover:text-white mb-6 inline-flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+       </svg> Back </button>
+      <div class="bg-white rounded-3xl p-8 shadow-2xl">
+       <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl icon-container flex items-center justify-center mx-auto mb-4"><span class="text-3xl">👷</span>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-800">Worker Login</h2>
+        <p class="text-gray-500 mt-2">Access your collection dashboard</p>
+       </div>
+       <form id="worker-login-form" onsubmit="handleWorkerLogin(event)">
+        <div class="mb-4"><label for="worker-login-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="worker-login-email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all" placeholder="worker@smartclean.com">
+        </div>
+        <div class="mb-6"><label for="worker-login-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <input type="password" id="worker-login-password" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all" placeholder="••••••••">
+        </div><button type="submit" id="worker-login-btn" class="w-full btn-hover bg-green-500 text-white font-semibold py-4 rounded-xl hover:bg-green-600"> Login to Dashboard </button>
+       </form>
+       <div class="mt-6 text-center">
+        <p class="text-gray-600">Don't have an account? <button onclick="navigateTo('worker-register')" class="text-green-600 font-medium hover:underline">Register here</button></p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Worker Register -->
+   <div id="worker-register" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center p-4">
+     <div class="max-w-md w-full"><button onclick="navigateTo('register-select')" class="text-white/70 hover:text-white mb-6 inline-flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+       </svg> Back </button>
+      <div class="bg-white rounded-3xl p-8 shadow-2xl">
+       <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl icon-container flex items-center justify-center mx-auto mb-4"><span class="text-3xl">👷</span>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-800">Worker Registration</h2>
+        <p class="text-gray-500 mt-2">Create your worker account</p>
+       </div>
+       <form id="worker-register-form" onsubmit="handleWorkerRegister(event)">
+        <div class="mb-4"><label for="worker-reg-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label> <input type="text" id="worker-reg-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all" placeholder="John Doe">
+        </div>
+        <div class="mb-4"><label for="worker-reg-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="worker-reg-email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all" placeholder="worker@smartclean.com">
+        </div>
+        <div class="mb-4"><label for="worker-reg-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label> <input type="tel" id="worker-reg-phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="mb-4"><label for="worker-reg-route" class="block text-sm font-medium text-gray-700 mb-2">Assigned Route</label> <select id="worker-reg-route" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all"> <option value="">Select Route</option> <option value="Route A - Downtown">Route A - Downtown</option> <option value="Route B - Suburbs">Route B - Suburbs</option> <option value="Route C - Industrial">Route C - Industrial</option> <option value="Route D - North District">Route D - North District</option> </select>
+        </div>
+        <div class="mb-6"><label for="worker-reg-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <input type="password" id="worker-reg-password" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all" placeholder="••••••••">
+        </div><button type="submit" id="worker-register-btn" class="w-full btn-hover bg-green-500 text-white font-semibold py-4 rounded-xl hover:bg-green-600"> Create Account </button>
+       </form>
+       <div class="mt-6 text-center">
+        <p class="text-gray-600">Already have an account? <button onclick="navigateTo('worker-login')" class="text-green-600 font-medium hover:underline">Login here</button></p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Worker Dashboard -->
+   <div id="worker-dashboard" class="page">
+    <div class="min-h-screen bg-gray-50"><!-- Top Nav -->
+     <nav class="bg-white border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-xl icon-container flex items-center justify-center"><span class="text-xl">👷</span>
+         </div>
+         <div>
+          <div class="font-semibold text-gray-800">
+           Worker Dashboard
+          </div>
+          <div id="worker-name-display" class="text-sm text-gray-500">
+           Loading...
+          </div>
+         </div>
+        </div><button onclick="handleLogout()" class="text-sm text-gray-600 hover:text-red-600 font-medium">Logout</button>
+       </div>
+      </div>
+     </nav>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><!-- Stats -->
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+       <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+         <div>
+          <p class="text-gray-500 text-sm">Today's Route</p>
+          <p id="worker-route-display" class="text-2xl font-bold text-gray-800 mt-1">Route A</p>
+         </div>
+         <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-green-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+          </svg>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+         <div>
+          <p class="text-gray-500 text-sm">Notifications Sent</p>
+          <p id="notifications-sent-count" class="text-2xl font-bold text-gray-800 mt-1">0</p>
+         </div>
+         <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+          </svg>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+         <div>
+          <p class="text-gray-500 text-sm">Status</p>
+          <p class="text-2xl font-bold text-green-600 mt-1">Active</p>
+         </div>
+         <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewbox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div><!-- Main Actions -->
+      <div class="grid lg:grid-cols-2 gap-8"><!-- Send Notification Card -->
+       <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Send Arrival Notification</h3>
+        <form id="send-notification-form" onsubmit="handleSendNotification(event)">
+         <div class="mb-6"><label for="notification-area" class="block text-sm font-medium text-gray-700 mb-2">Select Area</label> <select id="notification-area" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all"> <option value="">Choose area...</option> <option value="Downtown Block A">Downtown Block A</option> <option value="Downtown Block B">Downtown Block B</option> <option value="Residential Area 1">Residential Area 1</option> <option value="Residential Area 2">Residential Area 2</option> <option value="Commercial District">Commercial District</option> </select>
+         </div>
+         <div class="mb-6"><label for="notification-message" class="block text-sm font-medium text-gray-700 mb-2">Custom Message (Optional)</label> <textarea id="notification-message" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all" placeholder="Garbage truck arriving in 10 minutes..."></textarea>
+         </div><button type="submit" id="send-notification-btn" class="w-full btn-hover bg-green-500 text-white font-semibold py-4 rounded-xl hover:bg-green-600 flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+          </svg> Send Notification </button>
+        </form>
+       </div><!-- Recent Activity -->
+       <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Today's Activity</h3>
+        <div id="worker-activity-list" class="space-y-4">
+         <div class="text-center py-8 text-gray-400">
+          <svg class="w-16 h-16 mx-auto mb-3 opacity-50" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+          </svg>
+          <p>No notifications sent yet today</p>
+          <p class="text-sm mt-2">Start by sending your first notification</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Complete Route -->
+      <div class="mt-8 bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl p-8 text-white">
+       <div class="flex items-center justify-between">
+        <div>
+         <h3 class="text-2xl font-bold mb-2">Finished collecting today?</h3>
+         <p class="text-blue-100">Mark your route as completed for the day</p>
+        </div><button onclick="handleCompleteRoute()" class="btn-hover bg-white text-blue-600 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50"> Complete Route </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Resident Login -->
+   <div id="resident-login" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center p-4">
+     <div class="max-w-md w-full"><button onclick="navigateTo('login-select')" class="text-white/70 hover:text-white mb-6 inline-flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+       </svg> Back </button>
+      <div class="bg-white rounded-3xl p-8 shadow-2xl">
+       <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🏠</span>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-800">Resident Login</h2>
+        <p class="text-gray-500 mt-2">Access your account</p>
+       </div>
+       <form id="resident-login-form" onsubmit="handleResidentLogin(event)">
+        <div class="mb-4"><label for="resident-login-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="resident-login-email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="resident@email.com">
+        </div>
+        <div class="mb-6"><label for="resident-login-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <input type="password" id="resident-login-password" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="••••••••">
+        </div><button type="submit" id="resident-login-btn" class="w-full btn-hover bg-blue-500 text-white font-semibold py-4 rounded-xl hover:bg-blue-600"> Login to Account </button>
+       </form>
+       <div class="mt-6 text-center">
+        <p class="text-gray-600">Don't have an account? <button onclick="navigateTo('resident-register')" class="text-blue-600 font-medium hover:underline">Register here</button></p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Resident Register -->
+   <div id="resident-register" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center p-4">
+     <div class="max-w-md w-full"><button onclick="navigateTo('register-select')" class="text-white/70 hover:text-white mb-6 inline-flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+       </svg> Back </button>
+      <div class="bg-white rounded-3xl p-8 shadow-2xl">
+       <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🏠</span>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-800">Resident Registration</h2>
+        <p class="text-gray-500 mt-2">Get waste collection alerts</p>
+       </div>
+       <form id="resident-register-form" onsubmit="handleResidentRegister(event)">
+        <div class="mb-4"><label for="resident-reg-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label> <input type="text" id="resident-reg-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Jane Smith">
+        </div>
+        <div class="mb-4"><label for="resident-reg-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="resident-reg-email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="resident@email.com">
+        </div>
+        <div class="mb-4"><label for="resident-reg-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label> <input type="tel" id="resident-reg-phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="mb-4"><label for="resident-reg-address" class="block text-sm font-medium text-gray-700 mb-2">House Address</label> <input type="text" id="resident-reg-address" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="123 Main Street">
+        </div>
+        <div class="mb-4"><label for="resident-reg-area" class="block text-sm font-medium text-gray-700 mb-2">Area/Locality</label> <select id="resident-reg-area" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"> <option value="">Select Area</option> <option value="Downtown Block A">Downtown Block A</option> <option value="Downtown Block B">Downtown Block B</option> <option value="Residential Area 1">Residential Area 1</option> <option value="Residential Area 2">Residential Area 2</option> <option value="Commercial District">Commercial District</option> </select>
+        </div>
+        <div class="mb-6"><label for="resident-reg-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <input type="password" id="resident-reg-password" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="••••••••">
+        </div><button type="submit" id="resident-register-btn" class="w-full btn-hover bg-blue-500 text-white font-semibold py-4 rounded-xl hover:bg-blue-600"> Create Account </button>
+       </form>
+       <div class="mt-6 text-center">
+        <p class="text-gray-600">Already have an account? <button onclick="navigateTo('resident-login')" class="text-blue-600 font-medium hover:underline">Login here</button></p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Resident Dashboard -->
+   <div id="resident-dashboard" class="page">
+    <div class="min-h-screen bg-gray-50"><!-- Top Nav -->
+     <nav class="bg-white border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center"><span class="text-xl">🏠</span>
+         </div>
+         <div>
+          <div class="font-semibold text-gray-800">
+           Resident Dashboard
+          </div>
+          <div id="resident-name-display" class="text-sm text-gray-500">
+           Loading...
+          </div>
+         </div>
+        </div><button onclick="handleLogout()" class="text-sm text-gray-600 hover:text-red-600 font-medium">Logout</button>
+       </div>
+      </div>
+     </nav>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><!-- Info Card -->
+      <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl p-8 text-white mb-8">
+       <div class="flex items-start justify-between">
+        <div>
+         <h3 class="text-2xl font-bold mb-2">Your Area</h3>
+         <p id="resident-area-display" class="text-blue-100 text-lg">Downtown Block A</p>
+         <p id="resident-address-display" class="text-blue-100 mt-2">123 Main Street</p>
+        </div>
+        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center">
+         <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+         </svg>
+        </div>
+       </div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8"><!-- Notifications -->
+       <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Recent Notifications</h3>
+        <div id="resident-notifications-list" class="space-y-4">
+         <div class="text-center py-8 text-gray-400">
+          <svg class="w-16 h-16 mx-auto mb-3 opacity-50" fill="currentColor" viewbox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+          </svg>
+          <p>No notifications yet</p>
+          <p class="text-sm mt-2">You'll be notified when the garbage truck is near</p>
+         </div>
+        </div>
+       </div><!-- Report Complaint -->
+       <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Report an Issue</h3>
+        <form id="complaint-form" onsubmit="handleSubmitComplaint(event)">
+         <div class="mb-4"><label for="complaint-type" class="block text-sm font-medium text-gray-700 mb-2">Issue Type</label> <select id="complaint-type" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"> <option value="">Select issue type</option> <option value="Missed Pickup">Missed Pickup</option> <option value="Late Collection">Late Collection</option> <option value="Incomplete Collection">Incomplete Collection</option> <option value="Other">Other</option> </select>
+         </div>
+         <div class="mb-6"><label for="complaint-message" class="block text-sm font-medium text-gray-700 mb-2">Description</label> <textarea id="complaint-message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Please describe the issue..."></textarea>
+         </div><button type="submit" id="complaint-submit-btn" class="w-full btn-hover bg-blue-500 text-white font-semibold py-4 rounded-xl hover:bg-blue-600"> Submit Complaint </button>
+        </form>
+       </div>
+      </div><!-- My Complaints -->
+      <div class="mt-8 bg-white rounded-3xl p-8 shadow-sm">
+       <h3 class="text-2xl font-bold text-gray-800 mb-6">My Complaints</h3>
+       <div id="resident-complaints-list" class="space-y-4">
+        <div class="text-center py-8 text-gray-400">
+         <svg class="w-16 h-16 mx-auto mb-3 opacity-50" fill="currentColor" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z" />
+         </svg>
+         <p>No complaints submitted</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Admin Login -->
+   <div id="admin-login" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center p-4">
+     <div class="max-w-md w-full"><button onclick="navigateTo('login-select')" class="text-white/70 hover:text-white mb-6 inline-flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+       </svg> Back </button>
+      <div class="bg-white rounded-3xl p-8 shadow-2xl">
+       <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-4"><span class="text-3xl">👨‍💼</span>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-800">Admin Login</h2>
+        <p class="text-gray-500 mt-2">Access admin panel</p>
+       </div>
+       <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+        <div class="mb-4"><label for="admin-login-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="admin-login-email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all" placeholder="admin@smartclean.com">
+        </div>
+        <div class="mb-6"><label for="admin-login-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <input type="password" id="admin-login-password" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all" placeholder="••••••••">
+        </div><button type="submit" id="admin-login-btn" class="w-full btn-hover bg-purple-500 text-white font-semibold py-4 rounded-xl hover:bg-purple-600"> Login to Admin Panel </button>
+       </form>
+       <div class="mt-6 text-center">
+        <p class="text-gray-600">Don't have an account? <button onclick="navigateTo('admin-register')" class="text-purple-600 font-medium hover:underline">Register here</button></p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Admin Register -->
+   <div id="admin-register" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center p-4">
+     <div class="max-w-md w-full"><button onclick="navigateTo('register-select')" class="text-white/70 hover:text-white mb-6 inline-flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+       </svg> Back </button>
+      <div class="bg-white rounded-3xl p-8 shadow-2xl">
+       <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-4"><span class="text-3xl">👨‍💼</span>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-800">Admin Registration</h2>
+        <p class="text-gray-500 mt-2">Create admin account</p>
+       </div>
+       <form id="admin-register-form" onsubmit="handleAdminRegister(event)">
+        <div class="mb-4"><label for="admin-reg-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label> <input type="text" id="admin-reg-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all" placeholder="Admin Name">
+        </div>
+        <div class="mb-4"><label for="admin-reg-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="admin-reg-email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all" placeholder="admin@smartclean.com">
+        </div>
+        <div class="mb-4"><label for="admin-reg-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label> <input type="tel" id="admin-reg-phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="mb-6"><label for="admin-reg-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <input type="password" id="admin-reg-password" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all" placeholder="••••••••">
+        </div><button type="submit" id="admin-register-btn" class="w-full btn-hover bg-purple-500 text-white font-semibold py-4 rounded-xl hover:bg-purple-600"> Create Admin Account </button>
+       </form>
+       <div class="mt-6 text-center">
+        <p class="text-gray-600">Already have an account? <button onclick="navigateTo('admin-login')" class="text-purple-600 font-medium hover:underline">Login here</button></p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Admin Dashboard -->
+   <div id="admin-dashboard" class="page">
+    <div class="min-h-screen bg-gray-50"><!-- Top Nav -->
+     <nav class="bg-white border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center"><span class="text-xl">👨‍💼</span>
+         </div>
+         <div>
+          <div class="font-semibold text-gray-800">
+           Admin Dashboard
+          </div>
+          <div id="admin-name-display" class="text-sm text-gray-500">
+           Loading...
+          </div>
+         </div>
+        </div><button onclick="handleLogout()" class="text-sm text-gray-600 hover:text-red-600 font-medium">Logout</button>
+       </div>
+      </div>
+     </nav>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><!-- Stats Grid -->
+      <div class="grid md:grid-cols-4 gap-6 mb-8">
+       <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+         <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center"><span class="text-2xl">👷</span>
+         </div>
+        </div>
+        <p class="text-gray-500 text-sm">Total Workers</p>
+        <p id="total-workers-count" class="text-3xl font-bold text-gray-800 mt-1">0</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+         <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><span class="text-2xl">🏠</span>
+         </div>
+        </div>
+        <p class="text-gray-500 text-sm">Total Residents</p>
+        <p id="total-residents-count" class="text-3xl font-bold text-gray-800 mt-1">0</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+         <div class="w-12 h-12 rounded-xl bg-yellow-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+          </svg>
+         </div>
+        </div>
+        <p class="text-gray-500 text-sm">Notifications Today</p>
+        <p id="total-notifications-count" class="text-3xl font-bold text-gray-800 mt-1">0</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+         <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-red-600" fill="currentColor" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z" />
+          </svg>
+         </div>
+        </div>
+        <p class="text-gray-500 text-sm">Open Complaints</p>
+        <p id="total-complaints-count" class="text-3xl font-bold text-gray-800 mt-1">0</p>
+       </div>
+      </div><!-- Tabs -->
+      <div class="bg-white rounded-3xl shadow-sm overflow-hidden">
+       <div class="border-b border-gray-200">
+        <div class="flex"><button onclick="showAdminTab('workers')" id="tab-workers" class="admin-tab px-8 py-4 font-medium text-purple-600 border-b-2 border-purple-600"> Workers </button> <button onclick="showAdminTab('residents')" id="tab-residents" class="admin-tab px-8 py-4 font-medium text-gray-500 hover:text-gray-700"> Residents </button> <button onclick="showAdminTab('notifications')" id="tab-notifications" class="admin-tab px-8 py-4 font-medium text-gray-500 hover:text-gray-700"> Notifications </button> <button onclick="showAdminTab('complaints')" id="tab-complaints" class="admin-tab px-8 py-4 font-medium text-gray-500 hover:text-gray-700"> Complaints </button>
+        </div>
+       </div><!-- Workers Tab -->
+       <div id="admin-tab-workers" class="admin-tab-content p-8">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Registered Workers</h3>
+        <div id="admin-workers-list" class="space-y-4">
+         <div class="text-center py-12 text-gray-400"><span class="text-5xl mb-4 block">👷</span>
+          <p>No workers registered yet</p>
+         </div>
+        </div>
+       </div><!-- Residents Tab -->
+       <div id="admin-tab-residents" class="admin-tab-content p-8 hidden">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Registered Residents</h3>
+        <div id="admin-residents-list" class="space-y-4">
+         <div class="text-center py-12 text-gray-400"><span class="text-5xl mb-4 block">🏠</span>
+          <p>No residents registered yet</p>
+         </div>
+        </div>
+       </div><!-- Notifications Tab -->
+       <div id="admin-tab-notifications" class="admin-tab-content p-8 hidden">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">All Notifications</h3>
+        <div id="admin-notifications-list" class="space-y-4">
+         <div class="text-center py-12 text-gray-400">
+          <svg class="w-20 h-20 mx-auto mb-4 opacity-50" fill="currentColor" viewbox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+          </svg>
+          <p>No notifications sent yet</p>
+         </div>
+        </div>
+       </div><!-- Complaints Tab -->
+       <div id="admin-tab-complaints" class="admin-tab-content p-8 hidden">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">All Complaints</h3>
+        <div id="admin-complaints-list" class="space-y-4">
+         <div class="text-center py-12 text-gray-400">
+          <svg class="w-20 h-20 mx-auto mb-4 opacity-50" fill="currentColor" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z" />
+          </svg>
+          <p>No complaints submitted yet</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Global state
+    let currentUser = null;
+    let allData = [];
+    
+    // Default config
+    const defaultConfig = {
+      app_title: "SmartClean",
+      tagline: "Connecting Communities for a Cleaner Tomorrow"
+    };
+    
+    // Navigation (MUST BE EARLY for onclick handlers)
+    function navigateTo(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => {
+        page.classList.remove('active');
+      });
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+      window.scrollTo(0, 0);
+    }
+    
+    // Toast notifications (MUST BE EARLY for event handlers)
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const messageEl = document.getElementById('toast-message');
+      
+      if (type === 'success') {
+        icon.innerHTML = '<svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>';
+      } else if (type === 'error') {
+        icon.innerHTML = '<svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>';
+      }
+      
+      messageEl.textContent = message;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Initialize by fetching data from API
+    async function initializeDataSDK() {
+      try {
+        const response = await fetch('http://localhost:5000/api/bins');
+        if (response.ok) {
+          allData = await response.json();
+          updateDashboards();
+        }
+      } catch (error) {
+        console.error("Failed to initialize data:", error);
+      }
+    }
+    
+    // Mock dataSdk object for API calls
+    window.dataSdk = {
+      async create(data) {
+        try {
+          const response = await fetch('http://localhost:5000/api/data', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+          
+          if (response.ok) {
+            const result = await response.json();
+            // Refresh data after creation
+            const binsResponse = await fetch('http://localhost:5000/api/bins');
+            if (binsResponse.ok) {
+              allData = await binsResponse.json();
+              updateDashboards();
+            }
+            return { isOk: true, data: result };
+          } else {
+            return { isOk: false, error: 'Failed to create data' };
+          }
+        } catch (error) {
+          console.error('Error creating data:', error);
+          return { isOk: false, error: error.message };
+        }
+      }
+    };
+    
+    // Worker Registration
+    async function handleWorkerRegister(event) {
+      event.preventDefault();
+      const btn = document.getElementById('worker-register-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating Account...';
+      
+      const name = document.getElementById('worker-reg-name').value;
+      const email = document.getElementById('worker-reg-email').value;
+      const phone = document.getElementById('worker-reg-phone').value;
+      const route = document.getElementById('worker-reg-route').value;
+      const password = document.getElementById('worker-reg-password').value;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            type: 'worker',
+            route: route,
+            password: password
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          showToast('Worker account created successfully!');
+          document.getElementById('worker-register-form').reset();
+          setTimeout(() => navigateTo('worker-login'), 1500);
+        } else {
+          showToast(data.error || 'Failed to create account', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error creating account: ' + error.message, 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'Create Account';
+    }
+    
+    // Worker Login
+    async function handleWorkerLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('worker-login-email').value;
+      const password = document.getElementById('worker-login-password').value;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password, type: 'worker' })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.user) {
+          currentUser = data.user;
+          showToast('Login successful! Welcome back.');
+          navigateTo('worker-dashboard');
+          updateWorkerDashboard();
+        } else {
+          showToast(data.error || 'Invalid credentials', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error logging in: ' + error.message, 'error');
+      }
+    }
+    
+    // Send Notification
+    async function handleSendNotification(event) {
+      event.preventDefault();
+      const btn = document.getElementById('send-notification-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      
+      const area = document.getElementById('notification-area').value;
+      const message = document.getElementById('notification-message').value || 
+        `Garbage truck arriving in your area (${area}) in 10 minutes. Please keep your waste ready!`;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/notifications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            area: area,
+            message: message,
+            worker_name: currentUser.name,
+            route: currentUser.route,
+            worker_id: currentUser.id
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          showToast('Notification sent to all residents in ' + area);
+          document.getElementById('send-notification-form').reset();
+          updateWorkerDashboard();
+        } else {
+          showToast(data.error || 'Failed to send notification', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error sending notification: ' + error.message, 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'Send Notification';
+    }
+    
+    // Complete Route
+    async function handleCompleteRoute() {
+      if (!currentUser) return;
+      
+      if (allData.length >= 999) {
+        showToast('Maximum limit of 999 records reached', 'error');
+        return;
+      }
+      
+      const completionData = {
+        id: 'completion_' + Date.now(),
+        type: 'route_completion',
+        worker_name: currentUser.name,
+        route: currentUser.route,
+        status: 'completed',
+        timestamp: new Date().toISOString()
+      };
+      
+      const result = await window.dataSdk.create(completionData);
+      
+      if (result.isOk) {
+        showToast('Route marked as completed! Great work today!');
+      } else {
+        showToast('Failed to mark route as completed', 'error');
+      }
+    }
+    
+    // Resident Registration
+    async function handleResidentRegister(event) {
+      event.preventDefault();
+      const btn = document.getElementById('resident-register-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating Account...';
+      
+      const name = document.getElementById('resident-reg-name').value;
+      const email = document.getElementById('resident-reg-email').value;
+      const phone = document.getElementById('resident-reg-phone').value;
+      const address = document.getElementById('resident-reg-address').value;
+      const area = document.getElementById('resident-reg-area').value;
+      const password = document.getElementById('resident-reg-password').value;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            type: 'resident',
+            address: address,
+            area: area,
+            password: password
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          showToast('Resident account created successfully!');
+          document.getElementById('resident-register-form').reset();
+          setTimeout(() => navigateTo('resident-login'), 1500);
+        } else {
+          showToast(data.error || 'Failed to create account', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error creating account: ' + error.message, 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'Create Account';
+    }
+    
+    // Resident Login
+    async function handleResidentLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('resident-login-email').value;
+      const password = document.getElementById('resident-login-password').value;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password, type: 'resident' })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.user) {
+          currentUser = data.user;
+          showToast('Login successful! Welcome back.');
+          navigateTo('resident-dashboard');
+          updateResidentDashboard();
+        } else {
+          showToast(data.error || 'Invalid credentials', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error logging in: ' + error.message, 'error');
+      }
+    }
+    
+    // Submit Complaint
+    async function handleSubmitComplaint(event) {
+      event.preventDefault();
+      const btn = document.getElementById('complaint-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      
+      const type = document.getElementById('complaint-type').value;
+      const message = document.getElementById('complaint-message').value;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/complaints', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            resident_name: currentUser.name,
+            email: currentUser.email,
+            area: currentUser.area,
+            address: currentUser.address,
+            complaint_type: type,
+            message: message,
+            resident_id: currentUser.id
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          showToast('Complaint submitted successfully!');
+          document.getElementById('complaint-form').reset();
+          updateResidentDashboard();
+        } else {
+          showToast(data.error || 'Failed to submit complaint', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error submitting complaint: ' + error.message, 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'Submit Complaint';
+    }
+    
+    // Admin Registration
+    async function handleAdminRegister(event) {
+      event.preventDefault();
+      const btn = document.getElementById('admin-register-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating Account...';
+      
+      const name = document.getElementById('admin-reg-name').value;
+      const email = document.getElementById('admin-reg-email').value;
+      const phone = document.getElementById('admin-reg-phone').value;
+      const password = document.getElementById('admin-reg-password').value;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            type: 'admin',
+            password: password
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          showToast('Admin account created successfully!');
+          document.getElementById('admin-register-form').reset();
+          setTimeout(() => navigateTo('admin-login'), 1500);
+        } else {
+          showToast(data.error || 'Failed to create account', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error creating account: ' + error.message, 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'Create Admin Account';
+    }
+    
+    // Admin Login
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('admin-login-email').value;
+      const password = document.getElementById('admin-login-password').value;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password, type: 'admin' })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.user) {
+          currentUser = data.user;
+          showToast('Login successful! Welcome to admin panel.');
+          navigateTo('admin-dashboard');
+          updateAdminDashboard();
+        } else {
+          showToast(data.error || 'Invalid credentials', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error logging in: ' + error.message, 'error');
+      }
+    }
+    
+    // Logout
+    function handleLogout() {
+      currentUser = null;
+      showToast('Logged out successfully');
+      navigateTo('landing-page');
+    }
+    
+    // Update Worker Dashboard
+    async function updateWorkerDashboard() {
+      if (!currentUser || currentUser.type !== 'worker') return;
+      
+      document.getElementById('worker-name-display').textContent = currentUser.name;
+      document.getElementById('worker-route-display').textContent = currentUser.route;
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/notifications');
+        const notifications = await response.json();
+        
+        const workerNotifications = notifications.filter(n => n.worker_name === currentUser.name);
+        document.getElementById('notifications-sent-count').textContent = workerNotifications.length;
+        
+        const activityList = document.getElementById('worker-activity-list');
+        if (workerNotifications.length === 0) {
+          activityList.innerHTML = `
+            <div class="text-center py-8 text-gray-400">
+              <svg class="w-16 h-16 mx-auto mb-3 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              </svg>
+              <p>No notifications sent yet today</p>
+            </div>
+          `;
+        } else {
+          activityList.innerHTML = workerNotifications.slice(-5).reverse().map(n => `
+            <div class="bg-gray-50 rounded-xl p-4">
+              <div class="flex items-start justify-between">
+                <div class="flex-1">
+                  <div class="font-medium text-gray-800">${n.area}</div>
+                  <div class="text-sm text-gray-600 mt-1">${n.message}</div>
+                  <div class="text-xs text-gray-400 mt-2">${new Date(n.created_at).toLocaleTimeString()}</div>
+                </div>
+                <span class="status-badge status-active">Sent</span>
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (error) {
+        console.error('Error updating worker dashboard:', error);
+      }
+    }
+    
+    // Update Resident Dashboard
+    async function updateResidentDashboard() {
+      if (!currentUser || currentUser.type !== 'resident') return;
+      
+      document.getElementById('resident-name-display').textContent = currentUser.name;
+      document.getElementById('resident-area-display').textContent = currentUser.area || 'Not specified';
+      document.getElementById('resident-address-display').textContent = currentUser.address || 'Not specified';
+      
+      try {
+        // Fetch notifications for resident's area
+        const notifResponse = await fetch(`http://localhost:5000/api/notifications/area/${encodeURIComponent(currentUser.area)}`);
+        const notifications = await notifResponse.json();
+        
+        const notificationsList = document.getElementById('resident-notifications-list');
+        
+        if (notifications.length === 0) {
+          notificationsList.innerHTML = `
+            <div class="text-center py-8 text-gray-400">
+              <svg class="w-16 h-16 mx-auto mb-3 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+              </svg>
+              <p>No notifications yet</p>
+            </div>
+          `;
+        } else {
+          notificationsList.innerHTML = notifications.slice(-5).reverse().map(n => `
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <div class="font-semibold text-gray-800">Collection Alert</div>
+                  <div class="text-sm text-gray-600 mt-1">${n.message}</div>
+                  <div class="text-xs text-gray-400 mt-2">${new Date(n.created_at).toLocaleString()}</div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+        
+        // Fetch complaints for resident
+        const complaintResponse = await fetch(`http://localhost:5000/api/complaints/${encodeURIComponent(currentUser.email)}`);
+        const complaints = await complaintResponse.json();
+        
+        const complaintsList = document.getElementById('resident-complaints-list');
+        
+        if (complaints.length === 0) {
+          complaintsList.innerHTML = `
+            <div class="text-center py-8 text-gray-400">
+              <svg class="w-16 h-16 mx-auto mb-3 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/>
+              </svg>
+              <p>No complaints submitted</p>
+            </div>
+          `;
+        } else {
+          complaintsList.innerHTML = complaints.map(c => `
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+              <div class="flex items-start justify-between mb-2">
+                <div class="font-medium text-gray-800">${c.complaint_type}</div>
+                <span class="status-badge status-pending">${c.status}</span>
+              </div>
+              <div class="text-sm text-gray-600">${c.message}</div>
+              <div class="text-xs text-gray-400 mt-2">${new Date(c.created_at).toLocaleString()}</div>
+            </div>
+          `).join('');
+        }
+      } catch (error) {
+        console.error('Error updating resident dashboard:', error);
+      }
+    }
+    
+    // Update Admin Dashboard
+    async function updateAdminDashboard() {
+      if (!currentUser || currentUser.type !== 'admin') return;
+      
+      document.getElementById('admin-name-display').textContent = currentUser.name;
+      
+      try {
+        // Fetch all data
+        const usersResponse = await fetch('http://localhost:5000/api/users');
+        const users = await usersResponse.json();
+        
+        const notificationsResponse = await fetch('http://localhost:5000/api/notifications');
+        const notifications = await notificationsResponse.json();
+        
+        const complaintsResponse = await fetch('http://localhost:5000/api/complaints');
+        const complaints = await complaintsResponse.json();
+        
+        const workers = users.filter(u => u.type === 'worker');
+        const residents = users.filter(u => u.type === 'resident');
+        
+        document.getElementById('total-workers-count').textContent = workers.length;
+        document.getElementById('total-residents-count').textContent = residents.length;
+        document.getElementById('total-notifications-count').textContent = notifications.length;
+        document.getElementById('total-complaints-count').textContent = complaints.filter(c => c.status === 'pending').length;
+        
+        // Workers List
+        const workersList = document.getElementById('admin-workers-list');
+        if (workers.length === 0) {
+          workersList.innerHTML = `
+            <div class="text-center py-12 text-gray-400">
+              <span class="text-5xl mb-4 block">👷</span>
+              <p>No workers registered yet</p>
+            </div>
+          `;
+        } else {
+          workersList.innerHTML = workers.map(w => `
+            <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl icon-container flex items-center justify-center">
+                  <span class="text-xl">👷</span>
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-800">${w.username}</div>
+                  <div class="text-sm text-gray-500">${w.email}</div>
+                  <div class="text-sm text-gray-500">${w.route || 'No route assigned'}</div>
+                </div>
+              </div>
+              <span class="status-badge status-active">Active</span>
+            </div>
+          `).join('');
+        }
+        
+        // Residents List
+        const residentsList = document.getElementById('admin-residents-list');
+        if (residents.length === 0) {
+          residentsList.innerHTML = `
+            <div class="text-center py-12 text-gray-400">
+              <span class="text-5xl mb-4 block">🏠</span>
+              <p>No residents registered yet</p>
+            </div>
+          `;
+        } else {
+          residentsList.innerHTML = residents.map(r => `
+            <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                  <span class="text-xl">🏠</span>
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-800">${r.username}</div>
+                  <div class="text-sm text-gray-500">${r.email}</div>
+                  <div class="text-sm text-gray-500">${r.area || 'Not specified'} - ${r.address || 'No address'}</div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+        
+        // Notifications List
+        const notificationsList = document.getElementById('admin-notifications-list');
+        if (notifications.length === 0) {
+          notificationsList.innerHTML = `
+            <div class="text-center py-12 text-gray-400">
+              <svg class="w-20 h-20 mx-auto mb-4 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+              </svg>
+              <p>No notifications sent yet</p>
+            </div>
+          `;
+        } else {
+          notificationsList.innerHTML = notifications.slice(-10).reverse().map(n => `
+            <div class="bg-gray-50 rounded-xl p-4">
+              <div class="flex items-start justify-between mb-2">
+                <div>
+                  <div class="font-semibold text-gray-800">${n.area}</div>
+                  <div class="text-sm text-gray-600">By ${n.worker_name} (${n.route})</div>
+                </div>
+                <span class="status-badge status-completed">${n.status}</span>
+              </div>
+              <div class="text-sm text-gray-600 mt-2">${n.message}</div>
+              <div class="text-xs text-gray-400 mt-2">${new Date(n.created_at).toLocaleString()}</div>
+            </div>
+          `).join('');
+        }
+        
+        // Complaints List
+        const complaintsList = document.getElementById('admin-complaints-list');
+        if (complaints.length === 0) {
+          complaintsList.innerHTML = `
+            <div class="text-center py-12 text-gray-400">
+              <svg class="w-20 h-20 mx-auto mb-4 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/>
+              </svg>
+              <p>No complaints submitted yet</p>
+            </div>
+          `;
+        } else {
+          complaintsList.innerHTML = complaints.slice(-10).reverse().map(c => `
+            <div class="bg-gray-50 rounded-xl p-4">
+              <div class="flex items-start justify-between mb-2">
+                <div>
+                  <div class="font-semibold text-gray-800">${c.resident_name}</div>
+                  <div class="text-sm text-gray-600">${c.area} - ${c.address}</div>
+                </div>
+                <span class="status-badge status-pending">${c.status}</span>
+              </div>
+              <div class="text-sm text-gray-700 mt-2"><strong>${c.complaint_type}:</strong> ${c.message}</div>
+              <div class="text-xs text-gray-400 mt-2">${new Date(c.created_at).toLocaleString()}</div>
+            </div>
+          `).join('');
+        }
+      } catch (error) {
+        console.error('Error updating admin dashboard:', error);
+      }
+    }
+    
+    // Update all dashboards
+    function updateDashboards() {
+      if (!currentUser) return;
+      
+      if (currentUser.type === 'worker') {
+        updateWorkerDashboard();
+      } else if (currentUser.type === 'resident') {
+        updateResidentDashboard();
+      } else if (currentUser.type === 'admin') {
+        updateAdminDashboard();
+      }
+    }
+    
+    // Admin Tab Management
+    function showAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.classList.remove('text-purple-600', 'border-b-2', 'border-purple-600');
+        tab.classList.add('text-gray-500');
+      });
+      
+      document.querySelectorAll('.admin-tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+      
+      document.getElementById('tab-' + tabName).classList.remove('text-gray-500');
+      document.getElementById('tab-' + tabName).classList.add('text-purple-600', 'border-b-2', 'border-purple-600');
+      document.getElementById('admin-tab-' + tabName).classList.remove('hidden');
+    }
+    
+    // Element SDK Configuration
+    async function onConfigChange(config) {
+      const brandTitle = document.getElementById('brand-title');
+      if (brandTitle) {
+        const title = config.app_title || defaultConfig.app_title;
+        brandTitle.innerHTML = title.replace('Clean', '<span class="text-green-500">Clean</span>');
+      }
+      
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) {
+        heroTitle.textContent = config.hero_title || "Smart Waste Collection Made Simple";
+      }
+      
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      if (heroSubtitle) {
+        heroSubtitle.textContent = config.hero_subtitle || "Real-time notifications when garbage trucks arrive. Never miss a pickup. Keep your community clean.";
+      }
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    // Initialize
+    initializeDataSDK();
+  </script>
+</body>
+</html>
